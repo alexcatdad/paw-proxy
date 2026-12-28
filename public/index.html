@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Paw Proxy: trusted HTTPS for local dev servers</title>
+
+    <meta name="description" content="Paw Proxy gives each local dev server its own trusted https://name.test address. Put up in front of the command you already run; a menu bar app shows which projects are live. macOS 13+, Apple silicon.">
+    <meta name="author" content="alexcatdad">
+    <meta name="robots" content="index, follow">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://paw-proxy.escu.dev/">
+    <meta name="theme-color" content="#EEF0F3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#17191E" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:title" content="Paw Proxy: trusted HTTPS for local dev servers">
+    <meta property="og:description" content="Run up bun dev and open https://myapp.test. A local CA, .test DNS and a reverse proxy, with a menu bar app that shows your routes.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://paw-proxy.escu.dev/">
+    <meta property="og:image" content="https://paw-proxy.escu.dev/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Paw Proxy menu bar panel listing myapp.test and other local routes, beside the headline of the site">
+    <meta property="og:site_name" content="Paw Proxy">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Paw Proxy: trusted HTTPS for local dev servers">
+    <meta name="twitter:description" content="Run up bun dev and open https://myapp.test. A local CA, .test DNS and a reverse proxy, with a menu bar app that shows your routes.">
+    <meta name="twitter:image" content="https://paw-proxy.escu.dev/og-image.png">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="alternate" type="text/plain" href="llms.txt" title="LLM-friendly summary">
+    <link rel="alternate" type="text/plain" href="llms-full.txt" title="LLM-friendly full reference">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Paw Proxy",
+        "alternateName": "paw-proxy",
+        "description": "Trusted https://name.test addresses for local dev servers on macOS: a local CA, .test DNS, a reverse proxy, the up command and a menu bar app.",
+        "url": "https://paw-proxy.escu.dev/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS 13 or later (Apple silicon)",
+        "license": "https://github.com/alexcatdad/paw-proxy/blob/main/LICENSE",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "name": "alexcatdad", "url": "https://github.com/alexcatdad" },
+        "codeRepository": "https://github.com/alexcatdad/paw-proxy",
+        "screenshot": "https://paw-proxy.escu.dev/screenshots/panel-light.png"
+    }
+    </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="menubar">
+    <div class="wrap">
+        <p class="menubar-app">Paw Proxy</p>
+        <div class="menubar-items" aria-hidden="true">
+            <span class="menubar-item menubar-extra">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.25"/><path d="M8 1.75v12.5A6.25 6.25 0 0 0 8 1.75Z" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="menubar-item menubar-extra">
+                <svg width="17" height="13" viewBox="0 0 17 13" fill="currentColor"><path d="M8.5 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.6 10.6 0 0 0 8.5.4 10.6 10.6 0 0 0 1 3.4l1.2 1.3A9 9 0 0 1 8.5 2.2Z"/><path d="M8.5 5.6c1.5 0 2.9.6 4 1.6l1.2-1.3a7.6 7.6 0 0 0-10.4 0l1.2 1.3c1.1-1 2.5-1.6 4-1.6Z"/><path d="M8.5 9c.6 0 1.2.2 1.6.6L8.5 11.4 6.9 9.6c.4-.4 1-.6 1.6-.6Z"/></svg>
+            </span>
+            <span class="menubar-item menubar-glyph"><img src="img/tray-glyph.png" width="18" height="18" alt=""></span>
+            <span class="menubar-clock"><span class="day">Sat 7 Nov </span>09:41</span>
+        </div>
+    </div>
+</header>
+
+<div class="hero">
+    <div class="wrap">
+        <div class="hero-text">
+            <h1>Paw Proxy gives each local dev server its own trusted https://name.test address.</h1>
+            <p class="lede">Put <code>up</code> in front of the command you already run. The menu bar shows which projects are live.</p>
+            <div class="install">
+                <code id="install-cmd">brew install --cask alexcatdad/tap/paw-proxy</code>
+                <button class="copy" type="button" data-copy="install-cmd">Copy</button>
+            </div>
+            <p class="hero-after">Then run <code>sudo paw-proxy setup</code> once. macOS 13 or later, Apple silicon.</p>
+        </div>
+        <div class="hero-panel">
+            <picture>
+                <source srcset="screenshots/panel-dark.png" media="(prefers-color-scheme: dark)">
+                <img src="screenshots/panel-light.png" width="404" height="604"
+                     alt="The Paw Proxy menu bar panel. A green check says Running, 4 routes. Setup, background item and daemon each show a green check. The routes list shows api.myapp.test, docs.test greyed out, myapp-feat-auth.test and myapp.test, each with its local port, project folder and last heartbeat. Below are Restart proxy, Open logs, Turn proxy off, Settings and Quit.">
+            </picture>
+        </div>
+    </div>
+</div>
+
+<main id="main" class="wrap">
+<div class="column">
+
+    <section aria-labelledby="up">
+        <h2 id="up">Run your dev server with up</h2>
+        <p>Keep your usual command and put <code>up</code> in front of it. It finds a free port, hands it to your server as <code>PORT</code>, and registers a name with the paw-proxy daemon:</p>
+<div class="terminal" role="region" aria-label="Terminal example" tabindex="0"><span class="prompt">~/code/myapp $ </span>up bun dev
+<span class="out">🔗 Mapping https://myapp.test -> localhost:52814...
+🚀 Project is live at: https://myapp.test
+------------------------------------------------</span></div>
+        <p>Open <code>https://myapp.test</code> in any browser. The name comes from <code>package.json</code>, or the folder name when there is none; <code>up -n api bun dev</code> picks your own. Stop the server and the route goes away. <code>up</code> works with anything that reads <code>PORT</code>: <code>npm run dev</code>, <code>yarn dev</code>, <code>next dev</code>, <code>rails server</code>.</p>
+
+        <h3>How myapp.test gets HTTPS</h3>
+        <ol>
+            <li>A local DNS server answers every <code>*.test</code> name with 127.0.0.1.</li>
+            <li>The proxy on port 443 asks a local certificate authority, trusted in your keychain during setup, for a certificate for that name. It is made on the first request.</li>
+            <li>The request goes to the port <code>up</code> registered. WebSockets pass through, so hot reload keeps working.</li>
+        </ol>
+        <p><code>up</code> also sets <code>APP_URL</code>, <code>APP_DOMAIN</code>, <code>HTTPS=true</code> and <code>NODE_EXTRA_CA_CERTS</code>, so OAuth callbacks and server-side fetches can use the real address.</p>
+
+        <h3>Worktrees and Docker Compose</h3>
+        <p>When a second checkout of the same project asks for a name already in use, <code>up</code> falls back to the folder name, so <code>~/code/myapp-feat-auth</code> becomes <code>myapp-feat-auth.test</code>. Wrap <code>docker compose up</code> and every service with a published port gets its own name:</p>
+<div class="terminal" role="region" aria-label="Docker Compose example" tabindex="0"><span class="prompt">~/code/myapp $ </span>up docker compose up
+<span class="out">Mapping https://frontend.myapp.test -> localhost:3000...
+Mapping https://api.myapp.test -> localhost:8080...
+2 services live:
+   https://frontend.myapp.test
+   https://api.myapp.test</span></div>
+
+        <h3>On your phone</h3>
+        <p><code>.test</code> names stop at your Mac. Add <code>--tailnet</code> and <code>up</code> also serves the project to your other devices over <a href="https://tailscale.com">Tailscale</a>, with a certificate they already trust:</p>
+<div class="terminal" role="region" aria-label="Tailnet example" tabindex="0"><span class="prompt">~/code/myapp $ </span>up --tailnet npm run dev
+<span class="out">🚀 Project is live at: https://myapp.test
+📱 On your tailnet: https://my-mac.example.ts.net:23456</span></div>
+        <p>The port comes from the project's name, so the address stays the same every time. Only your tailnet can reach it, and the address goes away when <code>up</code> stops. Without Tailscale, <code>up</code> says why and carries on with <code>.test</code>.</p>
+
+        <h3>From the terminal</h3>
+        <dl class="commands">
+            <dt>paw-proxy status</dt>
+            <dd>Whether the daemon runs, and every route with its upstream.</dd>
+            <dt>paw-proxy logs -f</dt>
+            <dd>Follows requests as they arrive.</dd>
+            <dt>paw-proxy doctor</dt>
+            <dd>Checks DNS and the HTTPS handshake on every address a .test name resolves to.</dd>
+            <dt>paw-proxy restart</dt>
+            <dd>Restarts the daemon, for example after an upgrade.</dd>
+        </dl>
+    </section>
+
+    <section aria-labelledby="panel">
+        <h2 id="panel">What the panel tells you</h2>
+        <p>The header says whether the proxy is running and how many routes it holds. When something needs you, it says what, and the paw in the menu bar carries a badge until it is fixed.</p>
+        <p>Under it, three rows cover the moving parts: setup (the local CA and DNS), the background item macOS has to allow, and the daemon with its version and uptime. Green is fine, yellow waits on you, red is broken.</p>
+        <p>Routes lists every name with the port it forwards to and the project folder. Click one to open it in your browser; a route started with <code>--tailnet</code> has its tailnet address on a row of its own; click that to copy the URL. A greyed-out route has not had a heartbeat from <code>up</code> for a while and will expire if it stays quiet.</p>
+    </section>
+
+    <section aria-labelledby="settings">
+        <h2 id="settings">Settings</h2>
+        <figure>
+            <picture>
+                <source srcset="screenshots/settings-dark.png" media="(prefers-color-scheme: dark)">
+                <img class="shot-settings" src="screenshots/settings-light.png" width="524" height="495"
+                     alt="The Paw Proxy Settings window. Notifications: Notify me when projects go live and Play a sound, both off. Startup: Launch at login. About: version 2026.11.07.1 and a link to GitHub.">
+            </picture>
+        </figure>
+        <p>Notifications are off until you turn on <em>Notify me when projects go live</em>; macOS asks for permission then. They come from Paw Proxy itself when <code>up</code> brings a project online or stops it, stay silent unless you also turn on <em>Play a sound</em>, and clicking one opens the project. <em>Launch at login</em> keeps the paw in the menu bar after a restart.</p>
+    </section>
+
+    <section aria-labelledby="install">
+        <h2 id="install">Install</h2>
+        <ol>
+            <li>Install the app and both commands with Homebrew:<br><code>brew install --cask alexcatdad/tap/paw-proxy</code></li>
+            <li>Run setup once: <code>sudo paw-proxy setup</code>. It creates the local CA and trusts it, adds the <code>.test</code> resolver and hands the daemon to Paw Proxy. Restart your browser afterwards so it sees the new CA.</li>
+            <li>Open Paw Proxy. If macOS asks, allow it under System Settings › General › Login Items; the panel says when that is needed.</li>
+        </ol>
+        <figure>
+            <picture>
+                <source srcset="screenshots/panel-setup-dark.png" media="(prefers-color-scheme: dark)">
+                <img class="shot-panel" src="screenshots/panel-setup-light.png" width="404" height="494"
+                     alt="The panel before setup: a red Setup needed header asks you to run sudo paw-proxy setup, and a Copy Setup Command button copies it.">
+            </picture>
+        </figure>
+        <p>Requires macOS 13 or later on Apple silicon. Upgrade with <code>brew upgrade --cask paw-proxy</code>; the panel offers <em>Restart to finish update</em> until the daemon runs the new version. Firefox keeps its own certificate store: <code>brew install nss</code>, then run setup again.</p>
+        <p class="note">To remove everything: <code>sudo paw-proxy uninstall</code>, then <code>brew uninstall --cask paw-proxy</code>.</p>
+    </section>
+
+    <section aria-labelledby="never">
+        <h2 id="never">What it never does</h2>
+        <ul>
+            <li>Listen beyond your Mac unless you ask. The proxy, DNS server and API stay on loopback or a private socket, and routes can only point at localhost. Only <code>up --tailnet</code> shares a project, and only with your own tailnet, never the public internet.</li>
+            <li>Share the CA's private key. It stays readable only by you in <code>~/Library/Application Support/paw-proxy/</code> and is never logged or exported.</li>
+            <li>Ask for your password outside setup and uninstall, the only steps that need <code>sudo</code>.</li>
+            <li>Send telemetry, analytics or update checks over the network.</li>
+            <li>Notify you unless you turned notifications on.</li>
+        </ul>
+    </section>
+
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <h2>More small menu bar apps</h2>
+        <ul class="family">
+            <li><img src="img/pr-nanny.png" width="40" height="40" alt=""><div><a href="https://pr-nanny.escu.dev/">PR Nanny</a><span>Watches your GitHub pull requests.</span></div></li>
+            <li><img src="img/usb-boop.png" width="40" height="40" alt=""><div><a href="https://usb-boop.escu.dev/">usb-boop</a><span>Shows the link speed of your USB devices.</span></div></li>
+        </ul>
+        <p class="legal">Paw Proxy is open source under the MIT licence. Source, issues and releases on <a href="https://github.com/alexcatdad/paw-proxy">GitHub</a>.</p>
+    </div>
+</footer>
+
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (button) {
+    button.addEventListener("click", function () {
+        var text = document.getElementById(button.dataset.copy).textContent;
+        var done = function () {
+            button.textContent = "Copied";
+            setTimeout(function () { button.textContent = "Copy"; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { button.textContent = "Select and copy"; });
+        } else {
+            button.textContent = "Select and copy";
+        }
+    });
+});
+</script>
+</body>
+</html>
