@@ -43,7 +43,7 @@ The `paw-proxy` daemon resolves `*.test` to `127.0.0.1`, issues trusted TLS cert
 
 - [README](https://github.com/alexcatdad/paw-proxy/blob/main/README.md): Overview and how-it-works diagram
 - [AGENTS.md](https://github.com/alexcatdad/paw-proxy/blob/main/AGENTS.md): Invariants, layout, build and verify
-- [Full LLM reference](https://alexcatdad.github.io/paw-proxy/llms-full.txt): Self-contained complete reference with API docs and troubleshooting
+- [Full LLM reference](https://paw-proxy.escu.dev/llms-full.txt): Self-contained complete reference with API docs and troubleshooting
 
 ### Key Source Files
 
@@ -65,4 +65,4 @@ The `paw-proxy` daemon resolves `*.test` to `127.0.0.1`, issues trusted TLS cert
 
 - [Homebrew tap repository](https://github.com/alexcatdad/homebrew-tap): Cask and tap configuration
 - [Changelog](https://github.com/alexcatdad/paw-proxy/blob/main/CHANGELOG.md): Release history
-- [Landing page](https://alexcatdad.github.io/paw-proxy/): Project website
+- [Landing page](https://paw-proxy.escu.dev/): Project website

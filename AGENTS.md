@@ -18,7 +18,7 @@ Zero-config HTTPS for local development: `https://<name>.test` for any dev serve
 
 - `macos/` — Swift package: `PawProxy` app target (UI glue), `PawProxyNative` library, tests. `macos/Scripts/` packages and validates `Paw Proxy.app`.
 - `cmd/paw-proxy`, `cmd/up` — the two Go binaries. `internal/` — API and route registry (`api`), daemon, DNS, proxy, TLS (`ssl`), `tailnet`, setup, paths.
-- `docs/` — GitHub Pages site (`docs/index.html`) and design notes (`docs/superpowers/`). User-facing product truth lives in `README.md` and `man/`.
+- `docs/` — Cloudflare static site (`docs/index.html`) and design notes (`docs/superpowers/`). User-facing product truth lives in `README.md` and `man/`.
 
 ## Build & verify
 
