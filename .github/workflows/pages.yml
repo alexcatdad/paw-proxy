@@ -32,9 +32,6 @@ jobs:
         run: |
           mkdir dist
           cp -R docs/{*.html,*.png,*.txt,sitemap.xml,styles.css,img,screenshots} dist/
-          # Keep the existing Pages source intact during the migration.
-          perl -pi -e 's|https://alexcatdad.github.io/paw-proxy/|https://paw-proxy.escu.dev/|g' dist/{index.html,*.txt,sitemap.xml}
-          perl -pi -e 's|"/paw-proxy/|"/|g' dist/404.html
           cd dist
           grep -Fq 'rel="canonical" href="https://paw-proxy.escu.dev/"' index.html
           grep -Eo '(src|srcset|href)="[^"]+"' ./*.html | cut -d '"' -f2 |
@@ -61,27 +58,13 @@ jobs:
     with:
       worker-name: paw-proxy
 
-  deploy:
-    needs: build
+  legacy-pages:
+    needs: cloudflare
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
     permissions:
       contents: read
       pages: write
       id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: docs
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
+    uses: alexcatdad/ci-actions/.github/workflows/pages-redirect.yml@1222f9f9f8f210ea03241832d197d07d4d99ae73
+    with:
+      destination: https://paw-proxy.escu.dev

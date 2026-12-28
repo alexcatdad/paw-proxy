@@ -531,4 +531,4 @@ go run ./cmd/gen-man
 - GitHub: https://github.com/alexcatdad/paw-proxy
 - Issues: https://github.com/alexcatdad/paw-proxy/issues
 - Homebrew tap: https://github.com/alexcatdad/homebrew-tap
-- Website: https://alexcatdad.github.io/paw-proxy/
+- Website: https://paw-proxy.escu.dev/
